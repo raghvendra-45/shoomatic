@@ -460,7 +460,6 @@ function initializeEventListeners() {
     // Add product form
     const addProductForm = document.getElementById('add-product-form');
     const addProductBtn = document.getElementById('add-product-btn');
-    
     if (addProductForm) {
         addProductForm.addEventListener('submit', handleAddProductBackend);
     }
@@ -549,70 +548,36 @@ async function handleLogin(e) {
         return;
     }
 
-    // Temporary test accounts
-    const testAccounts = {
-        'aashishmahato01@gmail.com': {
-            email: 'aashishmahato01@gmail.com',
-            password: 'AASHISH130',
-            name: 'Aashish Mahato',
-            role: 'admin',
-            id: 1,
-            createdAt: new Date().toISOString()
-        },
-        'aashishmahato02@gmail.com': {
-            email: 'aashishmahato02@gmail.com',
-            password: 'AASHISH130',
-            name: 'Aashish Mahato',
-            role: 'user',
-            id: 2,
-            createdAt: new Date().toISOString()
-        }
-    };
-
-    // Check temporary test accounts first
-    if (testAccounts[email] && testAccounts[email].password === password) {
-        const user = testAccounts[email];
-        
-        // Save user session to localStorage
-        localStorage.setItem('currentUser', JSON.stringify(user));
-        localStorage.setItem('isLoggedIn', 'true');
-        currentUser = user;
-        
-        updateAuthUI();
-        showToast(`Welcome back, ${user.name}!`, 'success');
-        
-        // Redirect based on role
-        if (user.role === 'admin') {
-            window.location.href = 'admin.html';
-        } else {
-            window.location.href = 'home.html';
-        }
-        
-        document.getElementById('login-form').reset();
-        return;
-    }
-
-    // Fallback to API login for other accounts
     try {
-        const res = await fetch(`${API_BASE}/api/login`, {
+        const res = await fetch('https://shoomatic-backend.vercel.app/api/user/login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email, password })
         });
-        if (!res.ok) throw new Error('Login failed');
-        const user = await res.json();
+
+        const data = await res.json();
         
-        // Save user session to localStorage
+        if (!res.ok) {
+            throw new Error(data.message || 'Login failed');
+        }
+
+        // Save user session and token to localStorage
+        const user = {
+            email,
+            token: data.token,
+            role: 'user' // Default to user role
+        };
+        
         localStorage.setItem('currentUser', JSON.stringify(user));
         localStorage.setItem('isLoggedIn', 'true');
         currentUser = user;
         
         updateAuthUI();
-        showToast(`Welcome back, ${user.name}!`, 'success');
+        showToast(data.message || 'Login successful!', 'success');
         window.location.href = 'home.html';
         document.getElementById('login-form').reset();
     } catch (err) {
-        showToast('Invalid email or password', 'error');
+        showToast(err.message || 'Invalid email or password', 'error');
     }
 }
 
@@ -623,7 +588,6 @@ async function handleSignup(e) {
     const name = document.getElementById('signup-name').value.trim();
     const email = document.getElementById('signup-email').value.trim();
     const password = document.getElementById('signup-password').value.trim();
-    const role = document.getElementById('signup-role').value;
 
     if (!name || !email || !password) {
         showToast('Please fill in all fields', 'error');
@@ -631,33 +595,60 @@ async function handleSignup(e) {
     }
 
     try {
-        const res = await fetch(`${API_BASE}/api/signup`, {
+        const res = await fetch('https://shoomatic-backend.vercel.app/api/user/signup', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, email, password, role })
+            body: JSON.stringify({ name, email, password })
         });
+
+        const data = await res.json();
+        
         if (!res.ok) {
-            const err = await res.json().catch(()=>({error:'Signup failed'}));
-            showToast(err.error || 'Signup failed', 'error');
-            return;
+            throw new Error(data.message || 'Signup failed');
         }
-        showToast('Account created successfully! Please login.', 'success');
+
+        showToast(data.message || 'Account created successfully! Please login.', 'success');
         document.getElementById('signup-form').reset();
         switchAuthTab('login');
     } catch (err) {
-        showToast('Signup failed', 'error');
+        showToast(err.message || 'Signup failed', 'error');
     }
 }
 
-function logout() {
-    currentUser = null;
-    localStorage.removeItem('currentUser');
-    localStorage.removeItem('isLoggedIn');
-    localStorage.removeItem('isAdminLoggedIn');
-    localStorage.removeItem('adminUser');
-    updateAuthUI();
-    showToast('Logged out successfully!', 'success');
-    window.location.href = 'home.html';
+async function logout() {
+    try {
+        const res = await fetch('https://shoomatic-backend.vercel.app/api/user/logout', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${currentUser?.token}`
+            }
+        });
+
+        const data = await res.json();
+        
+        // Clear all local storage items
+        currentUser = null;
+        localStorage.removeItem('currentUser');
+        localStorage.removeItem('isLoggedIn');
+        localStorage.removeItem('isAdminLoggedIn');
+        localStorage.removeItem('adminUser');
+        
+        updateAuthUI();
+        showToast(data.message || 'Logged out successfully!', 'success');
+        window.location.href = 'home.html';
+    } catch (err) {
+        // Even if the API call fails, we should still log out locally
+        currentUser = null;
+        localStorage.removeItem('currentUser');
+        localStorage.removeItem('isLoggedIn');
+        localStorage.removeItem('isAdminLoggedIn');
+        localStorage.removeItem('adminUser');
+        
+        updateAuthUI();
+        showToast('Logged out successfully!', 'success');
+        window.location.href = 'home.html';
+    }
 }
 
 function updateAuthUI() {
@@ -1020,6 +1011,76 @@ function addToCartFromDetails() {
 }
 
 // Cart functionality
+async function checkout() {
+    if (!currentUser || !currentUser.token) {
+        showToast('Please login to checkout', 'error');
+        window.location.href = 'login.html';
+        return;
+    }
+    
+    const cart = getCart();
+    if (cart.length === 0) {
+        showToast('Your cart is empty', 'error');
+        return;
+    }
+
+    const address = document.getElementById('checkout-address');
+    if (!address || !address.value.trim()) {
+        showToast('Please enter delivery address', 'error');
+        return;
+    }
+
+    // Calculate total and prepare cart items
+    const products = getProducts();
+    const cartItems = cart.map(item => {
+        const product = products.find(p => p.id === item.productId);
+        if (!product) return null;
+        
+        return {
+            productId: product.id.toString(),
+            productName: product.name,
+            quantity: item.quantity,
+            price: product.price
+        };
+    }).filter(Boolean);
+
+    const totalAmount = cartItems.reduce((total, item) => total + (item.price * item.quantity), 0);
+
+    // Prepare checkout data in the required format
+    const checkoutData = {
+        address: address.value.trim(),
+        cartItems,
+        totalAmount
+    };
+
+    try {
+        const res = await fetch('https://shoomatic-backend.vercel.app/api/checkout', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${currentUser.token}`
+            },
+            body: JSON.stringify(checkoutData)
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+            throw new Error(data.message || 'Checkout failed');
+        }
+
+        // Clear the cart after successful checkout
+        saveCart([]);
+        updateCartCount();
+        showToast(data.message || 'Checkout successful!', 'success');
+        
+        // Redirect to home page
+        window.location.href = 'home.html';
+    } catch (err) {
+        showToast(err.message || 'Checkout failed. Please try again.', 'error');
+    }
+}
+
 function addToCart(productId, color = null, size = null, quantity = 1) {
     const products = getProducts();
     const product = products.find(p => p.id === productId);
@@ -1139,6 +1200,13 @@ function renderCart() {
     const total = subtotal + tax + shipping;
     
     cartItemsContainer.innerHTML = cartItems;
+    
+    // Get the address form div that we added to the HTML
+    const addressForm = document.getElementById('address-form');
+    if (addressForm) {
+        addressForm.classList.remove('hidden');
+    }
+
     cartSummaryContainer.innerHTML = `
         <h3>Order Summary</h3>
         <div class="summary-row">
@@ -1157,12 +1225,13 @@ function renderCart() {
             <span>Total:</span>
             <span>$${total.toFixed(2)}</span>
         </div>
-        <button class="btn btn--primary btn--full-width" onclick="checkout()">Proceed to Checkout</button>
+        ${addressForm ? addressForm.outerHTML : ''}
+        <button class="btn btn--primary btn--full-width" onclick="checkout()">Place Order</button>
     `;
 }
 
 async function checkout() {
-    if (!currentUser) {
+    if (!currentUser || !currentUser.token) {
         showToast('Please login to checkout', 'error');
         window.location.href = 'login.html';
         return;
@@ -1173,9 +1242,62 @@ async function checkout() {
         showToast('Your cart is empty', 'error');
         return;
     }
-    
-    // Redirect to payment page
-    window.location.href = 'payment.html';
+
+    const address = document.getElementById('checkout-address');
+    if (!address || !address.value.trim()) {
+        showToast('Please enter delivery address', 'error');
+        return;
+    }
+
+    // Calculate total and prepare cart items
+    const products = getProducts();
+    const cartItems = cart.map(item => {
+        const product = products.find(p => p.id === item.productId);
+        if (!product) return null;
+        
+        return {
+            productId: product.id.toString(),
+            productName: product.name,
+            quantity: item.quantity,
+            price: product.price
+        };
+    }).filter(Boolean);
+
+    const totalAmount = cartItems.reduce((total, item) => total + (item.price * item.quantity), 0);
+
+    // Prepare checkout data
+    const checkoutData = {
+        address: address.value.trim(),
+        cartItems,
+        totalAmount
+    };
+
+    try {
+        const res = await fetch('https://shoomatic-backend.vercel.app/api/checkout', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${currentUser.token}`
+            },
+            body: JSON.stringify(checkoutData)
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+            throw new Error(data.message || 'Checkout failed');
+        }
+
+        // Clear the cart after successful checkout
+        saveCart([]);
+        updateCartCount();
+        showToast(data.message || 'Checkout successful!', 'success');
+        
+        // Redirect to home page
+        window.location.href = 'home.html';
+    } catch (err) {
+        showToast(err.message || 'Checkout failed. Please try again.', 'error');
+    }
 }
 
 // Search functionality - Fix search
@@ -1498,6 +1620,7 @@ async function handleAddProductBackend(e) {
         }
     });
     try {
+        console.log(form)
         const res = await fetch(`${API_BASE}/api/products`, { method: 'POST', body: form });
         if (!res.ok) throw new Error('failed');
         await syncProductsFromBackend();
@@ -1727,10 +1850,6 @@ function renderProfile() {
     container.innerHTML = `
         <h2>Profile Information</h2>
         <div class="form-group">
-            <label class="form-label">Name:</label>
-            <p>${currentUser.name}</p>
-        </div>
-        <div class="form-group">
             <label class="form-label">Email:</label>
             <p>${currentUser.email}</p>
         </div>
@@ -1738,9 +1857,8 @@ function renderProfile() {
             <label class="form-label">Role:</label>
             <p>${currentUser.role.charAt(0).toUpperCase() + currentUser.role.slice(1)}</p>
         </div>
-        <div class="form-group">
-            <label class="form-label">Member Since:</label>
-            <p>${new Date(currentUser.createdAt).toLocaleDateString()}</p>
+        <div class="form-actions" style="margin-top: 2rem;">
+            <button class="btn btn--primary btn--full-width" onclick="logout()">Logout</button>
         </div>
     `;
 }
@@ -1748,21 +1866,32 @@ function renderProfile() {
 // Contact form
 async function handleContactForm(e) {
     e.preventDefault();
-    const name = document.getElementById('contact-name').value;
-    const email = document.getElementById('contact-email').value;
-    const subject = document.getElementById('contact-subject').value;
-    const message = document.getElementById('contact-message').value;
+    const name = document.getElementById('contact-name').value.trim();
+    const email = document.getElementById('contact-email').value.trim();
+    const message = document.getElementById('contact-message').value.trim();
+
+    if (!name || !email || !message) {
+        showToast('Please fill in all fields', 'error');
+        return;
+    }
+
     try {
-        const res = await fetch(`${API_BASE}/api/contact`, {
+        const res = await fetch('https://shoomatic-backend.vercel.app/api/contact', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, email, subject, message })
+            body: JSON.stringify({ name, email, message })
         });
-        if (!res.ok) throw new Error('failed');
-        showToast('Message sent successfully! We\'ll get back to you soon.', 'success');
+
+        const data = await res.json();
+        
+        if (!res.ok) {
+            throw new Error(data.message || 'Failed to send message');
+        }
+
+        showToast(data.message || 'Message sent successfully!', 'success');
         document.getElementById('contact-form').reset();
     } catch (err) {
-        showToast('Failed to send message. Please try again.', 'error');
+        showToast(err.message || 'Failed to send message. Please try again.', 'error');
     }
 }
 

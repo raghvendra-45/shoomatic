@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shopping Cart - Shoomatic</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="address-form.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
@@ -50,7 +51,14 @@
                 </div>
                 <div class="cart-content">
                     <div class="cart-items" id="cart-items"></div>
-                    <div class="cart-summary" id="cart-summary"></div>
+                    <div class="cart-summary" id="cart-summary">
+                        <div class="address-form hidden" id="address-form">
+                            <div class="form-group">
+                                <label class="form-label">Delivery Address *</label>
+                                <textarea id="checkout-address" class="form-control" rows="3" placeholder="Enter your complete delivery address" required></textarea>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
