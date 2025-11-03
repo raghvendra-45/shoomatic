@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Shoomatic</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2><a href="home.html" style="text-decoration: none; color: inherit;">Shoomatic</a></h2>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="shop.html" class="nav-link">Shop</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="login.html" class="nav-link" id="auth-link">Login</a>
+                <a href="profile.html" class="nav-link" id="profile-link" style="display: none;">Profile</a>
+                <a href="admin.html" class="nav-link" id="admin-link" style="display: none;">Admin</a>
+            </div>
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search products..." id="search-input">
+                    <button class="search-btn" id="search-btn">🔍</button>
+                </div>
+                <button class="theme-toggle" id="theme-toggle">🌙</button>
+                <button class="cart-btn" id="cart-btn">
+                    🛒 <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <button class="nav-toggle" id="nav-toggle">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Product Details Page -->
+        <section class="page active" id="product-page">
+            <div class="container">
+                <div class="breadcrumb">
+                    <a href="home.html">Home</a> / 
+                    <a href="shop.html">Shop</a> / 
+                    <span id="product-breadcrumb">Product</span>
+                </div>
+                <div class="product-details" id="product-details"></div>
+                <div class="product-reviews" id="product-reviews">
+                    <h2>Customer Reviews</h2>
+                    <div id="reviews-list"></div>
+                    <div id="review-form-container">
+                        <h3>Write a Review</h3>
+                        <form id="review-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Name</label>
+                                    <input type="text" class="form-control" id="review-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Rating (1-5)</label>
+                                    <input type="number" class="form-control" id="review-rating" min="1" max="5" step="1" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Comment</label>
+                                <textarea class="form-control" id="review-comment" rows="3" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn--primary">Submit Review</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

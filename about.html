@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Shoomatic</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2><a href="home.html" style="text-decoration: none; color: inherit;">Shoomatic</a></h2>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="shop.html" class="nav-link">Shop</a>
+                <a href="about.html" class="nav-link active">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="login.html" class="nav-link" id="auth-link">Login</a>
+                <a href="profile.html" class="nav-link" id="profile-link" style="display: none;">Profile</a>
+                <a href="admin.html" class="nav-link" id="admin-link" style="display: none;">Admin</a>
+                <a href="admin-profile.html" class="nav-link" id="admin-profile-link" style="display: none;">Profile</a>
+            </div>
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search products..." id="search-input">
+                    <button class="search-btn" id="search-btn">🔍</button>
+                </div>
+                <button class="theme-toggle" id="theme-toggle">🌙</button>
+                <button class="cart-btn" id="cart-btn">
+                    🛒 <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <button class="nav-toggle" id="nav-toggle">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- About Page -->
+        <section class="page active" id="about-page">
+            <!-- Hero Section -->
+            <section class="about-hero">
+                <div class="container">
+                    <div class="about-hero-content">
+                        <h1>About Shoomatic</h1>
+                        <p class="hero-subtitle">Crafting exceptional footwear experiences since 2020</p>
+                        <div class="breadcrumb">
+                            <a href="home.html">Home</a> / About
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Our Story Section -->
+            <section class="about-story">
+                <div class="container">
+                    <div class="story-grid">
+                        <div class="story-content">
+                            <h2>Our Story</h2>
+                            <p>Founded in 2025, Shoomatic began as a vision to revolutionize the footwear industry by combining cutting-edge technology with timeless craftsmanship. What started as a small startup has grown into a trusted brand serving customers worldwide.</p>
+                            <p>We believe that great shoes are more than just accessories – they're companions on life's journey. Every pair we create is designed with precision, tested for durability, and crafted with passion.</p>
+                            <div class="story-stats">
+                                <div class="stat">
+                                    <h3>50K+</h3>
+                                    <p>Happy Customers</p>
+                                </div>
+                                <div class="stat">
+                                    <h3>200+</h3>
+                                    <p>Products</p>
+                                </div>
+                                <div class="stat">
+                                    <h3>15+</h3>
+                                    <p>Countries</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="story-image">
+                            <img src="img/about/story.jpg" alt="Our Story" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'placeholder\'>Our Story Image</div>';">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mission & Vision Section -->
+            <section class="about-mission">
+                <div class="container">
+                    <div class="mission-grid">
+                        <div class="mission-card">
+                            <div class="mission-icon">🎯</div>
+                            <h3>Our Mission</h3>
+                            <p>To provide high-quality, comfortable, and stylish footwear that empowers people to step confidently into their daily adventures while maintaining sustainable and ethical business practices.</p>
+                        </div>
+                        <div class="mission-card">
+                            <div class="mission-icon">👁️</div>
+                            <h3>Our Vision</h3>
+                            <p>To become the world's most trusted footwear brand, known for innovation, quality, and customer satisfaction, while making a positive impact on communities and the environment.</p>
+                        </div>
+                        <div class="mission-card">
+                            <div class="mission-icon">💎</div>
+                            <h3>Our Values</h3>
+                            <p>Quality craftsmanship, customer-first approach, sustainable practices, innovation in design, and building lasting relationships with our community of shoe enthusiasts.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Team Section -->
+            <section class="team-section">
+                <div class="container">
+                    <div class="team-header">
+                        <h2>Meet Our Team</h2>
+                        <p>The passionate individuals behind Shoomatic's success</p>
+                    </div>
+                    <div class="team-container">
+                        <div class="team-member">
+                            <div class="member-image">
+                                <img src="img/teams/aashish.jpg" alt="Aashish Mahato">
+                            </div>
+                            <div class="member-info">
+                                <h3>Aashish Mahato</h3>
+                                <p class="position">CEO & Founder</p>
+                                <p class="bio">Leading Shoomatic with passion and innovation, bringing the best footwear experience to our customers.</p>
+                                <div class="social-links">
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#"><i class="fab fa-twitter"></i></a>
+                                    <a href="#"><i class="fab fa-instagram"></i></a>
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-image">
+                                <img src="img/teams/rag.png" alt="Ragvendra Yadav">
+                            </div>
+                            <div class="member-info">
+                                <h3>Ragvendra Yadav</h3>
+                                <p class="position">Manager</p>
+                                <p class="bio">Managing operations with expertise and dedication, ensuring smooth business processes and customer satisfaction.</p>
+                                <div class="social-links">
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#"><i class="fab fa-twitter"></i></a>
+                                    <a href="#"><i class="fab fa-instagram"></i></a>
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why Choose Us Section -->
+            <section class="about-features">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Why Choose Shoomatic?</h2>
+                        <p>What sets us apart in the footwear industry</p>
+                    </div>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🏆</div>
+                            <h4>Premium Quality</h4>
+                            <p>Every shoe is crafted using the finest materials and undergoes rigorous quality testing.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🚚</div>
+                            <h4>Fast Delivery</h4>
+                            <p>Quick and reliable shipping to get your favorite shoes to you as soon as possible.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">💰</div>
+                            <h4>Best Prices</h4>
+                            <p>Competitive pricing without compromising on quality or customer service.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🔄</div>
+                            <h4>Easy Returns</h4>
+                            <p>Hassle-free return policy within 30 days if you're not completely satisfied.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🌱</div>
+                            <h4>Sustainable</h4>
+                            <p>Committed to eco-friendly practices and sustainable manufacturing processes.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🎧</div>
+                            <h4>24/7 Support</h4>
+                            <p>Round-the-clock customer support to assist you with any questions or concerns.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="about-cta">
+                <div class="cta-content">
+                    <h2>Ready to Step Into Style?</h2>
+                    <p>Discover our latest collection and find your perfect pair today.</p>
+                    <div class="cta-buttons">
+                        <a href="shop.html" class="btn btn-primary">Shop Now</a>
+                        <a href="contact.html" class="btn btn-outline">Contact Us</a>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+    <script>
+    // Load and apply about page content when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        const aboutData = JSON.parse(localStorage.getItem('aboutPageData') || '{}');
+        
+        // Update story section
+        const storyContent = document.querySelector('.story-content');
+        if (storyContent && Object.keys(aboutData).length > 0) {
+            const storyTitle = storyContent.querySelector('h2');
+            if (storyTitle) storyTitle.textContent = aboutData.storyTitle || 'Our Story';
+            
+            const paragraphs = storyContent.querySelectorAll('p');
+            if (paragraphs[0]) paragraphs[0].textContent = aboutData.storyParagraph1 || 'Founded in 2020, Shoomatic began as a vision to revolutionize the footwear industry by combining cutting-edge technology with timeless craftsmanship. What started as a small startup has grown into a trusted brand serving customers worldwide.';
+            if (paragraphs[1]) paragraphs[1].textContent = aboutData.storyParagraph2 || 'We believe that great shoes are more than just accessories – they\'re companions on life\'s journey. Every pair we create is designed with precision, tested for durability, and crafted with passion.';
+            
+            // Update statistics
+            const stats = storyContent.querySelectorAll('.stat h3');
+            if (stats[0]) stats[0].textContent = aboutData.statCustomers || '50K+';
+            if (stats[1]) stats[1].textContent = aboutData.statProducts || '200+';
+            if (stats[2]) stats[2].textContent = aboutData.statCountries || '15+';
+        }
+        
+        // Update story image
+        const storyImage = document.querySelector('.story-image img');
+        if (storyImage && aboutData.storyImage) {
+            storyImage.src = aboutData.storyImage;
+        }
+        
+        // Update team members
+        const teamMembers = document.querySelectorAll('.team-member');
+        if (aboutData.team && teamMembers.length >= 3) {
+            aboutData.team.forEach((member, index) => {
+                if (teamMembers[index]) {
+                    const nameEl = teamMembers[index].querySelector('h4');
+                    const roleEl = teamMembers[index].querySelector('.member-role');
+                    const bioEl = teamMembers[index].querySelector('.member-bio');
+                    const imageEl = teamMembers[index].querySelector('.member-image img');
+                    const placeholderEl = teamMembers[index].querySelector('.member-placeholder');
+                    
+                    if (nameEl) nameEl.textContent = member.name;
+                    if (roleEl) roleEl.textContent = member.role;
+                    if (bioEl) bioEl.textContent = member.bio;
+                    
+                    if (imageEl && member.image) {
+                        imageEl.src = member.image;
+                        imageEl.alt = member.name;
+                    }
+                    
+                    if (placeholderEl) {
+                        placeholderEl.textContent = member.initials;
+                    }
+                }
+            });
+        }
+        
+        // Update mission, vision, values
+        const missionCards = document.querySelectorAll('.mission-card p');
+        if (aboutData.mission && missionCards[0]) missionCards[0].textContent = aboutData.mission;
+        if (aboutData.vision && missionCards[1]) missionCards[1].textContent = aboutData.vision;
+        if (aboutData.values && missionCards[2]) missionCards[2].textContent = aboutData.values;
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Shoomatic</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2><a href="home.html" style="text-decoration: none; color: inherit;">Shoomatic</a></h2>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="shop.html" class="nav-link">Shop</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="login.html" class="nav-link" id="auth-link">Login</a>
+                <a href="profile.html" class="nav-link active" id="profile-link" style="display: none;">Profile</a>
+                <a href="admin.html" class="nav-link" id="admin-link" style="display: none;">Admin</a>
+            </div>
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search products..." id="search-input">
+                    <button class="search-btn" id="search-btn">🔍</button>
+                </div>
+                <button class="theme-toggle" id="theme-toggle">🌙</button>
+                <button class="cart-btn" id="cart-btn">
+                    🛒 <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <button class="nav-toggle" id="nav-toggle">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Profile Page -->
+        <section class="page active" id="profile-page">
+            <div class="container">
+                <!-- Profile Header -->
+                <div class="profile-header-modern">
+                    <div class="profile-header-bg"></div>
+                    <div class="profile-header-content">
+                        <div class="profile-avatar-section">
+                            <div class="profile-avatar-large">
+                                <img src="https://via.placeholder.com/150x150/21808D/ffffff?text=JD" alt="Profile Picture" id="profile-picture">
+                                <div class="avatar-edit-btn">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                                <div class="status-indicator-large online"></div>
+                            </div>
+                            <div class="profile-basic-info">
+                                <h1 id="profile-name">John Doe</h1>
+                                <p id="profile-email">john.doe@example.com</p>
+                                <div class="profile-badges">
+                                    <span class="badge premium">
+                                        <i class="fas fa-crown"></i>
+                                        Premium Member
+                                    </span>
+                                    <span class="badge verified">
+                                        <i class="fas fa-check-circle"></i>
+                                        Verified
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="profile-actions-modern">
+                            <button class="btn btn--primary" id="edit-profile-btn">
+                                <i class="fas fa-edit"></i>
+                                Edit Profile
+                            </button>
+                            <button class="btn btn--outline" onclick="shareProfile()">
+                                <i class="fas fa-share"></i>
+                                Share
+                            </button>
+                            <div class="dropdown">
+                                <button class="btn btn--secondary dropdown-toggle">
+                                    <i class="fas fa-ellipsis-h"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <a href="#" onclick="logout()">
+                                        <i class="fas fa-sign-out-alt"></i>
+                                        Logout
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Stats Cards -->
+                <div class="profile-stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="orders-count">12</h3>
+                            <p>Total Orders</p>
+                            <span class="stat-change positive">+2 this month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>24</h3>
+                            <p>Wishlist Items</p>
+                            <span class="stat-change">8 available</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>4.8</h3>
+                            <p>Review Rating</p>
+                            <span class="stat-change positive">15 reviews</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>$2,450</h3>
+                            <p>Total Spent</p>
+                            <span class="stat-change">This year</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Profile Tabs -->
+                <div class="profile-tabs-modern">
+                    <button class="tab-btn-modern active" data-tab="overview">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Overview</span>
+                    </button>
+                    <button class="tab-btn-modern" data-tab="profile">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </button>
+                    <button class="tab-btn-modern" data-tab="orders">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Orders</span>
+                        <span class="tab-badge" id="orders-badge">3</span>
+                    </button>
+                    <button class="tab-btn-modern" data-tab="wishlist">
+                        <i class="fas fa-heart"></i>
+                        <span>Wishlist</span>
+                    </button>
+                    <button class="tab-btn-modern" data-tab="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </button>
+                </div>
+
+                <!-- Tab Contents -->
+                <div class="tab-contents">
+                    <!-- Overview Tab -->
+                    <div id="overview" class="tab-content-modern active">
+                        <div class="overview-grid">
+                            <div class="overview-section">
+                                <h3>Recent Activity</h3>
+                                <div class="activity-list">
+                                    <div class="activity-item">
+                                        <div class="activity-icon">
+                                            <i class="fas fa-shopping-cart"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <h4>Order Placed</h4>
+                                            <p>Nike Air Max 270 - Black</p>
+                                            <span class="activity-time">2 hours ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon">
+                                            <i class="fas fa-heart"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <h4>Added to Wishlist</h4>
+                                            <p>Adidas Ultraboost 22</p>
+                                            <span class="activity-time">1 day ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon">
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <h4>Review Posted</h4>
+                                            <p>Rated Jordan 1 Retro High</p>
+                                            <span class="activity-time">3 days ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="overview-section">
+                                <h3>Quick Actions</h3>
+                                <div class="quick-actions">
+                                    <button class="quick-action-btn">
+                                        <i class="fas fa-redo"></i>
+                                        <span>Reorder</span>
+                                    </button>
+                                    <button class="quick-action-btn">
+                                        <i class="fas fa-truck"></i>
+                                        <span>Track Order</span>
+                                    </button>
+                                    <button class="quick-action-btn">
+                                        <i class="fas fa-headset"></i>
+                                        <span>Support</span>
+                                    </button>
+                                    <button class="quick-action-btn">
+                                        <i class="fas fa-gift"></i>
+                                        <span>Rewards</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Tab -->
+                    <div id="profile" class="tab-content-modern">
+                        <div class="profile-form-grid">
+                            <div class="form-section-modern">
+                                <div class="section-header-modern">
+                                    <h3>
+                                        <i class="fas fa-user-circle"></i>
+                                        Personal Information
+                                    </h3>
+                                    <button class="btn btn--sm btn--outline" onclick="editSection('personal')">
+                                        <i class="fas fa-edit"></i>
+                                        Edit
+                                    </button>
+                                </div>
+                                <div class="form-grid">
+                                    <div class="form-group-modern">
+                                        <label>
+                                            <i class="fas fa-user"></i>
+                                            First Name
+                                        </label>
+                                        <div class="input-display">
+                                            <span id="display-firstname">John</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group-modern">
+                                        <label>
+                                            <i class="fas fa-user"></i>
+                                            Last Name
+                                        </label>
+                                        <div class="input-display">
+                                            <span id="display-lastname">Doe</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group-modern">
+                                        <label>
+                                            <i class="fas fa-envelope"></i>
+                                            Email Address
+                                        </label>
+                                        <div class="input-display">
+                                            <span id="display-email-full">john.doe@example.com</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group-modern">
+                                        <label>
+                                            <i class="fas fa-phone"></i>
+                                            Phone Number
+                                        </label>
+                                        <div class="input-display">
+                                            <span id="display-phone-full">+1 (234) 567-8900</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group-modern">
+                                        <label>
+                                            <i class="fas fa-birthday-cake"></i>
+                                            Date of Birth
+                                        </label>
+                                        <div class="input-display">
+                                            <span id="display-dob-full">January 15, 1990</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group-modern">
+                                        <label>
+                                            <i class="fas fa-venus-mars"></i>
+                                            Gender
+                                        </label>
+                                        <div class="input-display">
+                                            <span id="display-gender">Male</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section-modern">
+                                <div class="section-header-modern">
+                                    <h3>
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        Address Information
+                                    </h3>
+                                    <button class="btn btn--sm btn--outline" onclick="editSection('address')">
+                                        <i class="fas fa-edit"></i>
+                                        Edit
+                                    </button>
+                                </div>
+                                <div class="form-grid">
+                                    <div class="form-group-modern full-width">
+                                        <label>
+                                            <i class="fas fa-road"></i>
+                                            Street Address
+                                        </label>
+                                        <div class="input-display">
+                                            <span id="display-address-full">123 Main Street, Apt 4B</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group-modern">
+                                        <label>
+                                            <i class="fas fa-city"></i>
+                                            City
+                                        </label>
+                                        <div class="input-display">
+                                            <span id="display-city-full">New York</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group-modern">
+                                        <label>
+                                            <i class="fas fa-flag"></i>
+                                            State
+                                        </label>
+                                        <div class="input-display">
+                                            <span id="display-state-full">New York</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group-modern">
+                                        <label>
+                                            <i class="fas fa-mail-bulk"></i>
+                                            ZIP Code
+                                        </label>
+                                        <div class="input-display">
+                                            <span id="display-zip-full">10001</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group-modern">
+                                        <label>
+                                            <i class="fas fa-globe"></i>
+                                            Country
+                                        </label>
+                                        <div class="input-display">
+                                            <span id="display-country">United States</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Orders Tab -->
+                    <div id="orders" class="tab-content-modern">
+                        <div class="orders-header-modern">
+                            <h3>My Orders</h3>
+                            <div class="orders-filters-modern">
+                                <select class="form-control-modern" id="order-status-filter-profile">
+                                    <option value="">All Orders</option>
+                                    <option value="confirmed">Confirmed</option>
+                                    <option value="shipped">Shipped</option>
+                                    <option value="delivered">Delivered</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                                <button class="btn btn--outline" onclick="downloadOrderHistory()">
+                                    <i class="fas fa-download"></i>
+                                    Export
+                                </button>
+                            </div>
+                        </div>
+                        <div class="orders-container-modern" id="orders-list-modern">
+                            <!-- Orders will be populated here -->
+                        </div>
+                    </div>
+
+                    <!-- Wishlist Tab -->
+                    <div id="wishlist" class="tab-content-modern">
+                        <div class="wishlist-header">
+                            <h3>My Wishlist</h3>
+                            <p>Save items you love for later</p>
+                        </div>
+                        <div class="wishlist-grid">
+                            <!-- Wishlist items will be populated here -->
+                            <div class="wishlist-item">
+                                <img src="https://via.placeholder.com/200x200" alt="Product">
+                                <div class="wishlist-item-info">
+                                    <h4>Nike Air Max 270</h4>
+                                    <p>$150.00</p>
+                                    <div class="wishlist-actions">
+                                        <button class="btn btn--primary btn--sm">Add to Cart</button>
+                                        <button class="btn btn--outline btn--sm">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Tab -->
+                    <div id="settings" class="tab-content-modern">
+                        <div class="settings-sections">
+                            <div class="settings-section">
+                                <h3>
+                                    <i class="fas fa-bell"></i>
+                                    Notifications
+                                </h3>
+                                <div class="settings-list">
+                                    <div class="setting-item-modern">
+                                        <div class="setting-info">
+                                            <h4>Email Notifications</h4>
+                                            <p>Receive order updates via email</p>
+                                        </div>
+                                        <label class="toggle-switch-modern">
+                                            <input type="checkbox" checked>
+                                            <span class="slider-modern"></span>
+                                        </label>
+                                    </div>
+                                    <div class="setting-item-modern">
+                                        <div class="setting-info">
+                                            <h4>SMS Notifications</h4>
+                                            <p>Get shipping updates via text</p>
+                                        </div>
+                                        <label class="toggle-switch-modern">
+                                            <input type="checkbox">
+                                            <span class="slider-modern"></span>
+                                        </label>
+                                    </div>
+                                    <div class="setting-item-modern">
+                                        <div class="setting-info">
+                                            <h4>Marketing Emails</h4>
+                                            <p>Receive promotional offers</p>
+                                        </div>
+                                        <label class="toggle-switch-modern">
+                                            <input type="checkbox" checked>
+                                            <span class="slider-modern"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="settings-section">
+                                <h3>
+                                    <i class="fas fa-shield-alt"></i>
+                                    Security
+                                </h3>
+                                <div class="settings-list">
+                                    <div class="setting-item-modern">
+                                        <div class="setting-info">
+                                            <h4>Two-Factor Authentication</h4>
+                                            <p>Add extra security to your account</p>
+                                        </div>
+                                        <button class="btn btn--primary btn--sm">Enable</button>
+                                    </div>
+                                    <div class="setting-item-modern">
+                                        <div class="setting-info">
+                                            <h4>Change Password</h4>
+                                            <p>Update your account password</p>
+                                        </div>
+                                        <button class="btn btn--outline btn--sm">Change</button>
+                                    </div>
+                                    <div class="setting-item-modern">
+                                        <div class="setting-info">
+                                            <h4>Login Sessions</h4>
+                                            <p>Manage your active sessions</p>
+                                        </div>
+                                        <button class="btn btn--outline btn--sm">View</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="settings-section">
+                                <h3>
+                                    <i class="fas fa-user-cog"></i>
+                                    Privacy
+                                </h3>
+                                <div class="settings-list">
+                                    <div class="setting-item-modern">
+                                        <div class="setting-info">
+                                            <h4>Profile Visibility</h4>
+                                            <p>Control who can see your profile</p>
+                                        </div>
+                                        <select class="form-control-modern">
+                                            <option>Public</option>
+                                            <option>Friends Only</option>
+                                            <option>Private</option>
+                                        </select>
+                                    </div>
+                                    <div class="setting-item-modern">
+                                        <div class="setting-info">
+                                            <h4>Data Export</h4>
+                                            <p>Download your account data</p>
+                                        </div>
+                                        <button class="btn btn--outline btn--sm">Download</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+    <script>
+        // Modern Profile Page JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeModernProfile();
+            loadUserOrders();
+        });
+
+        function initializeModernProfile() {
+            // Tab switching
+            const tabButtons = document.querySelectorAll('.tab-btn-modern');
+            const tabContents = document.querySelectorAll('.tab-content-modern');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+                    
+                    // Remove active class from all tabs and contents
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Add active class to clicked tab and corresponding content
+                    this.classList.add('active');
+                    document.getElementById(targetTab).classList.add('active');
+                    
+                    // Load specific tab content
+                    if (targetTab === 'orders') {
+                        loadUserOrdersModern();
+                    }
+                });
+            });
+
+            // Load user data
+            if (currentUser) {
+                document.getElementById('profile-name').textContent = currentUser.firstName + ' ' + currentUser.lastName;
+                document.getElementById('profile-email').textContent = currentUser.email;
+                document.getElementById('display-firstname').textContent = currentUser.firstName || 'John';
+                document.getElementById('display-lastname').textContent = currentUser.lastName || 'Doe';
+                document.getElementById('display-email-full').textContent = currentUser.email || 'john.doe@example.com';
+            }
+        }
+
+        function loadUserOrdersModern() {
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            const userOrders = orders.filter(order => order.customerInfo.email === currentUser?.email);
+            const ordersContainer = document.getElementById('orders-list-modern');
+            
+            if (!ordersContainer) return;
+            
+            if (userOrders.length === 0) {
+                ordersContainer.innerHTML = `
+                    <div class="empty-state-modern">
+                        <i class="fas fa-shopping-bag"></i>
+                        <h3>No orders yet</h3>
+                        <p>Start shopping to see your orders here</p>
+                        <a href="shop.html" class="btn btn--primary">Start Shopping</a>
+                    </div>
+                `;
+                return;
+            }
+
+            ordersContainer.innerHTML = userOrders.map(order => `
+                <div class="order-card-modern">
+                    <div class="order-header-card">
+                        <div class="order-id">
+                            <h4>#${order.id}</h4>
+                            <span class="order-date">${new Date(order.date).toLocaleDateString()}</span>
+                        </div>
+                        <div class="order-status-modern">
+                            <span class="status-badge-modern status-${order.status}">${order.status}</span>
+                            <span class="payment-status-modern payment-${order.paymentStatus.toLowerCase()}">${order.paymentStatus}</span>
+                        </div>
+                    </div>
+                    <div class="order-items-preview">
+                        ${order.items.slice(0, 2).map(item => `
+                            <div class="order-item-preview">
+                                <div class="item-info">
+                                    <h5>${item.name}</h5>
+                                    <p>Qty: ${item.quantity} • $${(item.price * item.quantity).toFixed(2)}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                        ${order.items.length > 2 ? `<p class="more-items">+${order.items.length - 2} more items</p>` : ''}
+                    </div>
+                    <div class="order-footer-card">
+                        <div class="order-total-modern">
+                            <span>Total: <strong>$${order.total.toFixed(2)}</strong></span>
+                        </div>
+                        <div class="order-actions-modern">
+                            <button class="btn btn--outline btn--sm" onclick="trackOrder('${order.id}')">
+                                <i class="fas fa-truck"></i> Track
+                            </button>
+                            <button class="btn btn--primary btn--sm" onclick="viewOrderDetails('${order.id}')">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function trackOrder(orderId) {
+            showToast('Order tracking feature coming soon!', 'info');
+        }
+
+        function shareProfile() {
+            showToast('Profile sharing feature coming soon!', 'info');
+        }
+
+        function downloadOrderHistory() {
+            showToast('Order export feature coming soon!', 'info');
+        }
+
+        function editSection(section) {
+            showToast(`Edit ${section} feature coming soon!`, 'info');
+        }
+    </script>
+</body>
+</html>

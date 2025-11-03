@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Shoomatic</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2><a href="home.html" style="text-decoration: none; color: inherit;">Shoomatic</a></h2>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="shop.html" class="nav-link active">Shop</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="login.html" class="nav-link" id="auth-link">Login</a>
+                <a href="profile.html" class="nav-link" id="profile-link" style="display: none;">Profile</a>
+                <a href="admin.html" class="nav-link" id="admin-link" style="display: none;">Admin</a>
+                <a href="admin-profile.html" class="nav-link" id="admin-profile-link" style="display: none;">Profile</a>
+            </div>
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search products..." id="search-input">
+                    <button class="search-btn" id="search-btn">🔍</button>
+                </div>
+                <button class="theme-toggle" id="theme-toggle">🌙</button>
+                <button class="cart-btn" id="cart-btn">
+                    🛒 <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <button class="nav-toggle" id="nav-toggle">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Shop Page -->
+        <section class="page active" id="shop-page">
+            <div class="container">
+                <div class="shop-header">
+                    <h1>Shop</h1>
+                    <div class="breadcrumb">
+                        <a href="home.html">Home</a> / Shop
+                    </div>
+                </div>
+                <div class="shop-layout">
+                    <aside class="shop-sidebar">
+                        <div class="filter-section">
+                            <h3>Filters</h3>
+                            <button class="btn btn--secondary btn--sm" id="clear-filters">Clear All</button>
+                        </div>
+                        <div class="filter-group">
+                            <h4>Category</h4>
+                            <div id="category-filters"></div>
+                        </div>
+                        <div class="filter-group">
+                            <h4>Colors</h4>
+                            <div id="color-filters" class="color-filters"></div>
+                        </div>
+                        <div class="filter-group">
+                            <h4>Sizes</h4>
+                            <div id="size-filters"></div>
+                        </div>
+                        <div class="filter-group">
+                            <h4>Price Range</h4>
+                            <div id="price-filters"></div>
+                        </div>
+                        <div class="filter-group">
+                            <h4>Delivery Date</h4>
+                            <select class="form-control" id="delivery-filter">
+                                <option value="">Any Time</option>
+                                <option value="2">Within 2 Days</option>
+                                <option value="3">Within 3 Days</option>
+                                <option value="4">Within 4 Days</option>
+                                <option value="5">Within 5 Days</option>
+                            </select>
+                        </div>
+                    </aside>
+                    <div class="shop-main">
+                        <div class="shop-toolbar">
+                            <div class="sort-options">
+                                <label>Sort by:</label>
+                                <select class="form-control" id="sort-select">
+                                    <option value="name">Name</option>
+                                    <option value="price-low">Price: Low to High</option>
+                                    <option value="price-high">Price: High to Low</option>
+                                    <option value="rating">Rating</option>
+                                </select>
+                            </div>
+                            <div class="results-count" id="results-count"></div>
+                        </div>
+                        <div class="product-grid" id="shop-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

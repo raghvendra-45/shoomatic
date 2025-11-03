@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Shoomatic</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="color-management.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2><a href="home.html" style="text-decoration: none; color: inherit;">Shoomatic</a></h2>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="shop.html" class="nav-link">Shop</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="login.html" class="nav-link" id="auth-link">Login</a>
+                <a href="profile.html" class="nav-link" id="profile-link" style="display: none;">Profile</a>
+                <a href="admin.html" class="nav-link active" id="admin-link" style="display: none;">Admin</a>
+                <a href="admin-profile.html" class="nav-link" id="admin-profile-link" style="display: none;">Profile</a>
+            </div>
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search products..." id="search-input">
+                    <button class="search-btn" id="search-btn">🔍</button>
+                </div>
+                <button class="theme-toggle" id="theme-toggle">🌙</button>
+                <button class="cart-btn" id="cart-btn">
+                    🛒 <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <button class="nav-toggle" id="nav-toggle">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Admin Dashboard -->
+        <section class="page active" id="admin-page">
+            <div class="container">
+                <div class="admin-header">
+                    <h1>Admin Dashboard</h1>
+                    <div class="admin-nav">
+                        <button class="admin-tab active" data-tab="products">Products</button>
+                        <button class="admin-tab" data-tab="orders">Orders</button>
+                        <button class="admin-tab" data-tab="analytics">Analytics</button>
+                        <button class="admin-tab" data-tab="messages">Messages</button>
+                        <button class="admin-tab" data-tab="about">About</button>
+                        <button class="admin-tab" data-tab="settings">Settings</button>
+                        <button class="admin-tab" data-tab="reviews">Reviews</button>
+                    </div>
+                </div>
+                <div class="admin-content">
+                    <!-- Products Tab -->
+                    <div id="products" class="tab-content active">
+                        <div class="admin-toolbar">
+                            <h2>Product Management</h2>
+                            <button class="btn btn--primary" id="add-product-btn">Add New Product</button>
+                        </div>
+                        <div class="admin-products-grid" id="admin-products-grid"></div>
+                        
+                        <!-- Product Form -->
+                        <div class="admin-section hidden" id="product-form-section">
+                            <h3>Add New Product</h3>
+                            <form id="product-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Product Name</label>
+                                        <input type="text" class="form-control" id="product-name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Price ($)</label>
+                                        <input type="number" class="form-control" id="product-price" step="0.01" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Category</label>
+                                        <select class="form-control" id="product-category" required>
+                                            <option value="">Select Category</option>
+                                            <option value="shoes">Shoes</option>
+                                            <option value="clothing">Clothing</option>
+                                            <option value="accessories">Accessories</option>
+                                            <option value="watches">Watches</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Stock Quantity</label>
+                                        <input type="number" class="form-control" id="product-stock" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Description</label>
+                                    <textarea class="form-control" id="product-description" rows="3" required></textarea>
+                                </div>
+                                
+                                <!-- Color and Image Management -->
+                                <div class="form-group">
+                                    <label class="form-label">Product Colors & Images</label>
+                                    <div class="color-management" id="color-management">
+                                        <div class="color-item" data-color-index="0">
+                                            <div class="color-row">
+                                                <div class="color-selection">
+                                                    <label class="color-label">Color</label>
+                                                    <div class="color-input-group">
+                                                        <select class="color-select" required>
+                                                            <option value="">Select Color</option>
+                                                            <option value="black" data-hex="#000000">Black</option>
+                                                            <option value="white" data-hex="#FFFFFF">White</option>
+                                                            <option value="red" data-hex="#FF0000">Red</option>
+                                                            <option value="blue" data-hex="#0000FF">Blue</option>
+                                                            <option value="green" data-hex="#008000">Green</option>
+                                                            <option value="yellow" data-hex="#FFFF00">Yellow</option>
+                                                            <option value="orange" data-hex="#FFA500">Orange</option>
+                                                            <option value="purple" data-hex="#800080">Purple</option>
+                                                            <option value="pink" data-hex="#FFC0CB">Pink</option>
+                                                            <option value="brown" data-hex="#A52A2A">Brown</option>
+                                                            <option value="gray" data-hex="#808080">Gray</option>
+                                                            <option value="navy" data-hex="#000080">Navy</option>
+                                                            <option value="beige" data-hex="#F5F5DC">Beige</option>
+                                                            <option value="custom">Custom Color</option>
+                                                        </select>
+                                                        <div class="color-preview" id="color-preview-0"></div>
+                                                        <input type="color" class="custom-color-picker" style="display: none;" title="Pick custom color">
+                                                    </div>
+                                                </div>
+                                                <div class="image-upload-section">
+                                                    <label class="image-label">Product Image</label>
+                                                    <div class="image-upload-container">
+                                                        <input type="file" class="color-image-input" accept="image/*" style="display: none;">
+                                                        <div class="image-upload-area" onclick="this.previousElementSibling.click()">
+                                                            <div class="upload-placeholder">
+                                                                <div class="upload-icon">📷</div>
+                                                                <span class="upload-text">Click to upload image</span>
+                                                                <span class="upload-hint">JPG, PNG up to 5MB</span>
+                                                            </div>
+                                                            <img class="color-preview-image" style="display: none;" alt="Color preview">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="color-actions">
+                                                    <button type="button" class="btn btn-danger btn-sm remove-color" style="display: none;" title="Remove this color">
+                                                        <span>🗑️</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="btn btn-primary btn-sm" id="add-color-btn">
+                                        <span>➕</span> Add Color
+                                    </button>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Available Sizes</label>
+                                    <div class="size-selection">
+                                        <label class="size-checkbox"><input type="checkbox" value="XS"> XS</label>
+                                        <label class="size-checkbox"><input type="checkbox" value="S"> S</label>
+                                        <label class="size-checkbox"><input type="checkbox" value="M"> M</label>
+                                        <label class="size-checkbox"><input type="checkbox" value="L"> L</label>
+                                        <label class="size-checkbox"><input type="checkbox" value="XL"> XL</label>
+                                        <label class="size-checkbox"><input type="checkbox" value="XXL"> XXL</label>
+                                        <label class="size-checkbox"><input type="checkbox" value="7"> 7</label>
+                                        <label class="size-checkbox"><input type="checkbox" value="8"> 8</label>
+                                        <label class="size-checkbox"><input type="checkbox" value="9"> 9</label>
+                                        <label class="size-checkbox"><input type="checkbox" value="10"> 10</label>
+                                        <label class="size-checkbox"><input type="checkbox" value="11"> 11</label>
+                                        <label class="size-checkbox"><input type="checkbox" value="12"> 12</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-outline" id="preview-product-btn">👁️ Preview Product</button>
+                                    <button type="submit" class="btn btn-primary">Add Product</button>
+                                    <button type="button" class="btn btn-secondary" id="cancel-product-btn">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <!-- Orders Tab -->
+                    <div id="orders" class="tab-content">
+                        <div class="admin-toolbar">
+                            <h2>Order Management</h2>
+                            <div class="order-filters">
+                                <select class="form-control" id="order-status-filter">
+                                    <option value="">All Orders</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="processing">Processing</option>
+                                    <option value="shipped">Shipped</option>
+                                    <option value="delivered">Delivered</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                                <input type="date" class="form-control" id="order-date-filter">
+                            </div>
+                        </div>
+                        <div class="orders-stats">
+                            <div class="stat-card">
+                                <h3 id="total-orders">0</h3>
+                                <p>Total Orders</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3 id="pending-orders">0</h3>
+                                <p>Pending Orders</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3 id="total-revenue">$0</h3>
+                                <p>Total Revenue</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3 id="avg-order-value">$0</h3>
+                                <p>Avg Order Value</p>
+                            </div>
+                        </div>
+                        <div class="orders-table">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer Details</th>
+                                        <th>Date</th>
+                                        <th>Items</th>
+                                        <th>Total</th>
+                                        <th>Payment Status</th>
+                                        <th>Order Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orders-table-body">
+                                    <!-- Orders will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Order Details Modal -->
+                        <div class="modal hidden" id="order-details-modal">
+                            <div class="modal-content large">
+                                <div class="modal-header">
+                                    <h3>Order Details</h3>
+                                    <button class="modal-close" onclick="closeModal('order-details-modal')">&times;</button>
+                                </div>
+                                <div class="modal-body" id="order-details-content">
+                                    <!-- Order details will be populated here -->
+                                </div>
+                                <div class="modal-footer">
+                                    <button class="btn btn--outline" onclick="closeModal('order-details-modal')">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Analytics Tab -->
+                    <div id="analytics" class="tab-content">
+                        <div class="admin-toolbar">
+                            <h2>Sales Analytics</h2>
+                            <div class="analytics-filters">
+                                <select class="form-control" id="analytics-period">
+                                    <option value="7">Last 7 days</option>
+                                    <option value="30" selected>Last 30 days</option>
+                                    <option value="90">Last 90 days</option>
+                                    <option value="365">Last year</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="analytics-overview">
+                            <div class="analytics-stat">
+                                <div class="stat-icon">💰</div>
+                                <div class="stat-info">
+                                    <h3 id="total-sales">$0</h3>
+                                    <p>Total Sales</p>
+                                    <span class="stat-change positive" id="sales-change">+0%</span>
+                                </div>
+                            </div>
+                            <div class="analytics-stat">
+                                <div class="stat-icon">📦</div>
+                                <div class="stat-info">
+                                    <h3 id="total-products-sold">0</h3>
+                                    <p>Products Sold</p>
+                                    <span class="stat-change positive" id="products-change">+0%</span>
+                                </div>
+                            </div>
+                            <div class="analytics-stat">
+                                <div class="stat-icon">👥</div>
+                                <div class="stat-info">
+                                    <h3 id="new-customers">0</h3>
+                                    <p>New Customers</p>
+                                    <span class="stat-change positive" id="customers-change">+0%</span>
+                                </div>
+                            </div>
+                            <div class="analytics-stat">
+                                <div class="stat-icon">📈</div>
+                                <div class="stat-info">
+                                    <h3 id="conversion-rate">0%</h3>
+                                    <p>Conversion Rate</p>
+                                    <span class="stat-change positive" id="conversion-change">+0%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="analytics-grid">
+                            <div class="analytics-card">
+                                <h3>Sales Overview</h3>
+                                <div class="chart-container">
+                                    <canvas id="sales-chart"></canvas>
+                                </div>
+                            </div>
+                            <div class="analytics-card">
+                                <h3>Product Categories</h3>
+                                <div class="chart-container">
+                                    <canvas id="category-chart"></canvas>
+                                </div>
+                            </div>
+                            <div class="analytics-card">
+                                <h3>Top Products</h3>
+                                <div class="top-products-list" id="top-products-list">
+                                    <!-- Top products will be populated here -->
+                                </div>
+                            </div>
+                            <div class="analytics-card">
+                                <h3>Customer Locations</h3>
+                                <div class="chart-container">
+                                    <canvas id="location-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Messages Tab -->
+                    <div id="messages" class="tab-content">
+                        <div class="admin-toolbar">
+                            <h2>Customer Messages</h2>
+                            <div class="message-filters">
+                                <select class="form-control" id="message-status-filter">
+                                    <option value="">All Messages</option>
+                                    <option value="unread">Unread</option>
+                                    <option value="read">Read</option>
+                                    <option value="replied">Replied</option>
+                                </select>
+                                <button class="btn btn-primary" id="mark-all-read-btn">Mark All Read</button>
+                            </div>
+                        </div>
+                        <div class="messages-container">
+                            <div class="messages-list" id="messages-list">
+                                <!-- Messages will be populated here -->
+                            </div>
+                            <div class="message-detail hidden" id="message-detail">
+                                <div class="message-header">
+                                    <button class="btn btn-outline btn-sm" id="back-to-messages">← Back</button>
+                                    <div class="message-actions">
+                                        <button class="btn btn-primary btn-sm" id="reply-message-btn">Reply</button>
+                                        <button class="btn btn-danger btn-sm" id="delete-message-btn">Delete</button>
+                                    </div>
+                                </div>
+                                <div class="message-content" id="message-content">
+                                    <!-- Selected message content -->
+                                </div>
+                                <div class="reply-form hidden" id="reply-form">
+                                    <textarea class="form-control" id="reply-text" placeholder="Type your reply..."></textarea>
+                                    <div class="reply-actions">
+                                        <button class="btn btn-primary" id="send-reply-btn">Send Reply</button>
+                                        <button class="btn btn-outline" id="cancel-reply-btn">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- About Tab -->
+                    <div id="about" class="tab-content">
+                        <h2>About Page Management</h2>
+                        
+                        <!-- Our Story Section -->
+                        <div class="admin-section">
+                            <h3>Our Story Section</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Story Title</label>
+                                    <input type="text" class="form-control" id="story-title" value="Our Story">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Story Image</label>
+                                    <div class="image-upload-container">
+                                        <input type="file" id="story-image-upload" accept="image/*" style="display: none;">
+                                        <div class="image-upload-area" onclick="document.getElementById('story-image-upload').click()">
+                                            <div class="upload-placeholder" id="story-upload-placeholder">
+                                                <span>📷 Click to upload story image</span>
+                                            </div>
+                                            <img id="story-image-preview" class="image-preview" style="display: none;" alt="Story preview">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Story Paragraph 1</label>
+                                <textarea class="form-control" id="story-paragraph1" rows="3">Founded in 2020, Shoomatic began as a vision to revolutionize the footwear industry by combining cutting-edge technology with timeless craftsmanship. What started as a small startup has grown into a trusted brand serving customers worldwide.</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Story Paragraph 2</label>
+                                <textarea class="form-control" id="story-paragraph2" rows="3">We believe that great shoes are more than just accessories – they're companions on life's journey. Every pair we create is designed with precision, tested for durability, and crafted with passion.</textarea>
+                            </div>
+                            
+                            <!-- Statistics -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Customers Count</label>
+                                    <input type="text" class="form-control" id="stat-customers" value="50K+">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Products Count</label>
+                                    <input type="text" class="form-control" id="stat-products" value="200+">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Countries Count</label>
+                                    <input type="text" class="form-control" id="stat-countries" value="15+">
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- Mission, Vision, Values -->
+                        <div class="admin-section">
+                            <h3>Mission, Vision & Values</h3>
+                            <div class="form-group">
+                                <label class="form-label">Mission Statement</label>
+                                <textarea class="form-control" id="mission-text" rows="3">To provide high-quality, comfortable, and stylish footwear that empowers people to step confidently into their daily adventures while maintaining sustainable and ethical business practices.</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Vision Statement</label>
+                                <textarea class="form-control" id="vision-text" rows="3">To become the world's most trusted footwear brand, known for innovation, quality, and customer satisfaction, while making a positive impact on communities and the environment.</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Values Statement</label>
+                                <textarea class="form-control" id="values-text" rows="3">Quality craftsmanship, customer-first approach, sustainable practices, innovation in design, and building lasting relationships with our community of shoe enthusiasts.</textarea>
+                            </div>
+                        </div>
+
+                        <div class="admin-actions">
+                            <button class="btn btn--primary" id="save-about-content">Save All Changes</button>
+                            <button class="btn btn--secondary" id="preview-about">Preview Changes</button>
+                        </div>
+                    </div>
+                    <!-- Settings Tab -->
+                    <div id="settings" class="tab-content">
+                        <h2>Settings</h2>
+                        <div class="settings-container">
+                            <form id="settings-form">
+                                <div class="settings-section">
+                                    <h3>General Settings</h3>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="setting-site-name">Site Name</label>
+                                            <input type="text" id="setting-site-name" class="form-control" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="setting-currency">Currency</label>
+                                            <select id="setting-currency" class="form-control">
+                                                <option value="USD">USD ($)</option>
+                                                <option value="EUR">EUR (€)</option>
+                                                <option value="GBP">GBP (£)</option>
+                                                <option value="JPY">JPY (¥)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="setting-site-description">Site Description</label>
+                                        <textarea id="setting-site-description" class="form-control" rows="3"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="settings-section">
+                                    <h3>Pricing & Shipping</h3>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="setting-tax-rate">Tax Rate (%)</label>
+                                            <input type="number" id="setting-tax-rate" class="form-control" step="0.1" min="0" max="100">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="setting-shipping-fee">Shipping Fee ($)</label>
+                                            <input type="number" id="setting-shipping-fee" class="form-control" step="0.01" min="0">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="setting-free-shipping-threshold">Free Shipping Threshold ($)</label>
+                                        <input type="number" id="setting-free-shipping-threshold" class="form-control" step="0.01" min="0">
+                                    </div>
+                                </div>
+
+                                <div class="settings-section">
+                                    <h3>Notifications</h3>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" id="setting-email-notifications">
+                                                <span class="checkmark"></span>
+                                                Email Notifications
+                                            </label>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" id="setting-sms-notifications">
+                                                <span class="checkmark"></span>
+                                                SMS Notifications
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="setting-inventory-alerts">
+                                            <span class="checkmark"></span>
+                                            Inventory Alerts
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="setting-low-stock-threshold">Low Stock Alert Threshold</label>
+                                        <input type="number" id="setting-low-stock-threshold" class="form-control" min="1">
+                                    </div>
+                                </div>
+
+                                <div class="settings-section">
+                                    <h3>Store Settings</h3>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" id="setting-maintenance-mode">
+                                                <span class="checkmark"></span>
+                                                Maintenance Mode
+                                            </label>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" id="setting-allow-guest-checkout">
+                                                <span class="checkmark"></span>
+                                                Allow Guest Checkout
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" id="setting-require-email-verification">
+                                                <span class="checkmark"></span>
+                                                Require Email Verification
+                                            </label>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="setting-max-order-quantity">Max Order Quantity</label>
+                                            <input type="number" id="setting-max-order-quantity" class="form-control" min="1">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="settings-actions">
+                                    <button type="button" class="btn btn-primary" onclick="saveAdminSettings()">Save Settings</button>
+                                    <button type="button" class="btn btn-secondary" onclick="loadAdminSettings()">Reset to Saved</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Reviews Tab -->
+                    <div id="reviews" class="tab-content">
+                        <h2>Reviews Management</h2>
+                        <div class="reviews-overview">
+                            <div class="overview-stats">
+                                <div class="stat-card">
+                                    <h3 id="total-reviews">0</h3>
+                                    <p>Total Reviews</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h3 id="pending-reviews">0</h3>
+                                    <p>Pending Reviews</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h3 id="average-rating">0.0</h3>
+                                    <p>Average Rating</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="reviews-table-container">
+                            <div class="table-header">
+                                <h3>All Reviews</h3>
+                                <div class="table-filters">
+                                    <select class="form-control">
+                                        <option value="all">All Reviews</option>
+                                        <option value="pending">Pending</option>
+                                        <option value="approved">Approved</option>
+                                        <option value="rejected">Rejected</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Review ID</th>
+                                            <th>Product & Customer</th>
+                                            <th>Rating</th>
+                                            <th>Comment</th>
+                                            <th>Date</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="reviews-table-body">
+                                        <!-- Reviews will be populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <!-- Add Product Modal -->
+    <div class="modal hidden" id="add-product-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Product</h2>
+                <button class="modal-close" onclick="closeModal('add-product-modal')">&times;</button>
+            </div>
+            <form class="modal-body" id="add-product-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Product Name</label>
+                        <input type="text" class="form-control" id="product-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Price ($)</label>
+                        <input type="number" class="form-control" id="product-price" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" id="product-description" rows="3" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Category</label>
+                        <select class="form-control" id="product-category" required>
+                            <option value="">Select Category</option>
+                            <option value="shoes">Shoes</option>
+                            <option value="clothing">Clothing</option>
+                            <option value="accessories">Accessories</option>
+                            <option value="watches">Watches</option>
+                            <option value="bags">Bags</option>
+                            <option value="perfume">Perfume</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Subcategory</label>
+                        <input type="text" class="form-control" id="product-subcategory" required>
+                    </div>
+                </div>
+                
+                <!-- Color and Image Management -->
+                <div class="form-group">
+                    <label class="form-label">Product Colors & Images</label>
+                    <div id="color-variants-container">
+                        <div class="color-variant">
+                            <div class="variant-row">
+                                <div class="color-field">
+                                    <label>Color</label>
+                                    <select class="form-control color-select">
+                                        <option value="">Select Color</option>
+                                        <option value="black">Black</option>
+                                        <option value="white">White</option>
+                                        <option value="red">Red</option>
+                                        <option value="blue">Blue</option>
+                                        <option value="green">Green</option>
+                                        <option value="yellow">Yellow</option>
+                                        <option value="orange">Orange</option>
+                                        <option value="purple">Purple</option>
+                                        <option value="pink">Pink</option>
+                                        <option value="brown">Brown</option>
+                                        <option value="gray">Gray</option>
+                                        <option value="navy">Navy</option>
+                                    </select>
+                                </div>
+                                <div class="stock-field">
+                                    <label>Stock</label>
+                                    <input type="number" class="form-control stock-input" min="0" placeholder="0">
+                                </div>
+                                <div class="image-field">
+                                    <label>Image</label>
+                                    <input type="file" class="form-control image-input" accept="image/*">
+                                </div>
+                                <div class="action-field">
+                                    <button type="button" class="btn btn-danger remove-variant" style="display: none;">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="add-variant-btn">Add Color Variant</button>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Available Sizes</label>
+                    <div class="size-selection">
+                        <label class="size-checkbox"><input type="checkbox" value="XS"> XS</label>
+                        <label class="size-checkbox"><input type="checkbox" value="S"> S</label>
+                        <label class="size-checkbox"><input type="checkbox" value="M"> M</label>
+                        <label class="size-checkbox"><input type="checkbox" value="L"> L</label>
+                        <label class="size-checkbox"><input type="checkbox" value="XL"> XL</label>
+                        <label class="size-checkbox"><input type="checkbox" value="XXL"> XXL</label>
+                        <label class="size-checkbox"><input type="checkbox" value="7"> 7</label>
+                        <label class="size-checkbox"><input type="checkbox" value="8"> 8</label>
+                        <label class="size-checkbox"><input type="checkbox" value="9"> 9</label>
+                        <label class="size-checkbox"><input type="checkbox" value="10"> 10</label>
+                        <label class="size-checkbox"><input type="checkbox" value="11"> 11</label>
+                        <label class="size-checkbox"><input type="checkbox" value="12"> 12</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn--secondary" onclick="closeModal('add-product-modal')">Cancel</button>
+                    <button type="submit" class="btn btn--primary">Add Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+    <script>
+        // Admin Orders Management
+        function loadAdminOrders() {
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            const ordersTableBody = document.getElementById('orders-table-body');
+            const orderStatusFilter = document.getElementById('order-status-filter');
+            const orderDateFilter = document.getElementById('order-date-filter');
+            
+            if (!ordersTableBody) return;
+            
+            // Filter orders
+            let filteredOrders = orders;
+            
+            if (orderStatusFilter && orderStatusFilter.value) {
+                filteredOrders = filteredOrders.filter(order => order.status === orderStatusFilter.value);
+            }
+            
+            if (orderDateFilter && orderDateFilter.value) {
+                const filterDate = new Date(orderDateFilter.value).toDateString();
+                filteredOrders = filteredOrders.filter(order => 
+                    new Date(order.date).toDateString() === filterDate
+                );
+            }
+            
+            // Update stats
+            updateOrderStats(orders);
+            
+            // Render orders table
+            if (filteredOrders.length === 0) {
+                ordersTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 2rem; color: var(--color-text-secondary);">
+                            No orders found
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            ordersTableBody.innerHTML = filteredOrders.map(order => {
+                const itemsCount = order.items.length;
+                const itemsText = itemsCount === 1 ? '1 item' : `${itemsCount} items`;
+                
+                return `
+                    <tr>
+                        <td><strong>#${order.id}</strong></td>
+                        <td>
+                            <div class="customer-info">
+                                <strong>${order.customerInfo.firstName} ${order.customerInfo.lastName}</strong><br>
+                                <small>${order.customerInfo.email}</small><br>
+                                <small>${order.customerInfo.phone}</small>
+                            </div>
+                        </td>
+                        <td>${new Date(order.date).toLocaleDateString()}</td>
+                        <td>${itemsText}</td>
+                        <td><strong>$${order.total.toFixed(2)}</strong></td>
+                        <td>
+                            <span class="payment-status payment-${order.paymentStatus.toLowerCase()}">
+                                ${order.paymentStatus}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="status-badge status-${order.status.toLowerCase()}">
+                                ${order.status}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn btn--sm btn--outline" onclick="viewOrderDetails('${order.id}')">
+                                View Details
+                            </button>
+                            <select class="form-control" style="margin-top: 4px; font-size: 12px;" 
+                                    onchange="updateOrderStatus('${order.id}', this.value)">
+                                <option value="">Update Status</option>
+                                <option value="confirmed" ${order.status === 'confirmed' ? 'selected' : ''}>Confirmed</option>
+                                <option value="shipped" ${order.status === 'shipped' ? 'selected' : ''}>Shipped</option>
+                                <option value="delivered" ${order.status === 'delivered' ? 'selected' : ''}>Delivered</option>
+                                <option value="cancelled" ${order.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
+                            </select>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        
+        function updateOrderStats(orders) {
+            const totalOrdersEl = document.getElementById('total-orders');
+            const pendingOrdersEl = document.getElementById('pending-orders');
+            const totalRevenueEl = document.getElementById('total-revenue');
+            const avgOrderValueEl = document.getElementById('avg-order-value');
+            
+            if (!totalOrdersEl) return;
+            
+            const totalOrders = orders.length;
+            const pendingOrders = orders.filter(order => order.status === 'confirmed').length;
+            const totalRevenue = orders.reduce((sum, order) => sum + order.total, 0);
+            const avgOrderValue = totalOrders > 0 ? totalRevenue / totalOrders : 0;
+            
+            totalOrdersEl.textContent = totalOrders;
+            pendingOrdersEl.textContent = pendingOrders;
+            totalRevenueEl.textContent = `$${totalRevenue.toFixed(2)}`;
+            avgOrderValueEl.textContent = `$${avgOrderValue.toFixed(2)}`;
+        }
+        
+        function viewOrderDetails(orderId) {
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            const order = orders.find(o => o.id === orderId);
+            
+            if (!order) {
+                showToast('Order not found', 'error');
+                return;
+            }
+            
+            const modal = document.getElementById('order-details-modal');
+            const content = document.getElementById('order-details-content');
+            
+            content.innerHTML = `
+                <div class="order-details-grid">
+                    <div class="order-section">
+                        <h4>Order Information</h4>
+                        <p><strong>Order ID:</strong> #${order.id}</p>
+                        <p><strong>Date:</strong> ${new Date(order.date).toLocaleString()}</p>
+                        <p><strong>Status:</strong> <span class="status-badge status-${order.status.toLowerCase()}">${order.status}</span></p>
+                        <p><strong>Payment Status:</strong> <span class="payment-status payment-${order.paymentStatus.toLowerCase()}">${order.paymentStatus}</span></p>
+                        <p><strong>Total:</strong> $${order.total.toFixed(2)}</p>
+                        <p><strong>Estimated Delivery:</strong> ${order.estimatedDelivery}</p>
+                    </div>
+                    
+                    <div class="order-section">
+                        <h4>Customer Information</h4>
+                        <p><strong>Name:</strong> ${order.customerInfo.firstName} ${order.customerInfo.lastName}</p>
+                        <p><strong>Email:</strong> ${order.customerInfo.email}</p>
+                        <p><strong>Phone:</strong> ${order.customerInfo.phone}</p>
+                        <p><strong>Address:</strong><br>
+                           ${order.customerInfo.address}<br>
+                           ${order.customerInfo.city}, ${order.customerInfo.state} ${order.customerInfo.zipCode}<br>
+                           ${order.customerInfo.country}
+                        </p>
+                    </div>
+                    
+                    <div class="order-section full-width">
+                        <h4>Order Items</h4>
+                        <div class="order-items-list">
+                            ${order.items.map(item => `
+                                <div class="order-item-detail">
+                                    <div class="item-info">
+                                        <strong>${item.name}</strong><br>
+                                        <small>Color: ${item.color}, Size: ${item.size}</small>
+                                    </div>
+                                    <div class="item-quantity">Qty: ${item.quantity}</div>
+                                    <div class="item-price">$${(item.price * item.quantity).toFixed(2)}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <div class="order-totals-detail">
+                            <div class="total-row">
+                                <span>Subtotal:</span>
+                                <span>$${order.subtotal.toFixed(2)}</span>
+                            </div>
+                            <div class="total-row">
+                                <span>Tax:</span>
+                                <span>$${order.tax.toFixed(2)}</span>
+                            </div>
+                            <div class="total-row">
+                                <span>Shipping:</span>
+                                <span>${order.shipping === 0 ? 'FREE' : '$' + order.shipping.toFixed(2)}</span>
+                            </div>
+                            <div class="total-row total-final">
+                                <span><strong>Total:</strong></span>
+                                <span><strong>$${order.total.toFixed(2)}</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    ${order.paymentInfo ? `
+                        <div class="order-section full-width">
+                            <h4>Payment Information</h4>
+                            <p><strong>Card:</strong> **** **** **** ${order.paymentInfo.cardNumber.slice(-4)}</p>
+                            <p><strong>Cardholder:</strong> ${order.paymentInfo.cardName}</p>
+                            <p><strong>Payment Method:</strong> Credit Card</p>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+        }
+        
+        function updateOrderStatus(orderId, newStatus) {
+            if (!newStatus) return;
+            
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            const orderIndex = orders.findIndex(o => o.id === orderId);
+            
+            if (orderIndex === -1) {
+                showToast('Order not found', 'error');
+                return;
+            }
+            
+            orders[orderIndex].status = newStatus;
+            localStorage.setItem('orders', JSON.stringify(orders));
+            
+            showToast(`Order #${orderId} status updated to ${newStatus}`, 'success');
+            loadAdminOrders();
+        }
+        
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('hidden');
+            }
+        }
+        
+        // Initialize admin orders when orders tab is clicked
+        function initializeAdminOrders() {
+            const ordersTab = document.querySelector('[data-tab="orders"]');
+            if (ordersTab) {
+                ordersTab.addEventListener('click', function() {
+                    setTimeout(loadAdminOrders, 100);
+                });
+            }
+            
+            // Add event listeners for filters
+            const orderStatusFilter = document.getElementById('order-status-filter');
+            const orderDateFilter = document.getElementById('order-date-filter');
+            
+            if (orderStatusFilter) {
+                orderStatusFilter.addEventListener('change', loadAdminOrders);
+            }
+            
+            if (orderDateFilter) {
+                orderDateFilter.addEventListener('change', loadAdminOrders);
+            }
+        }
+        
+        // Force initialize tabs on page load
+        window.addEventListener('load', function() {
+            console.log('Window loaded, forcing tab initialization...');
+            if (typeof initializeAdminTabs === 'function') {
+                initializeAdminTabs();
+            } else {
+                console.error('initializeAdminTabs function not found');
+            }
+            
+            // Initialize admin orders functionality
+            initializeAdminOrders();
+            
+            // Load orders if orders tab is active
+            const ordersTab = document.getElementById('orders');
+            if (ordersTab && !ordersTab.classList.contains('hidden')) {
+                loadAdminOrders();
+            }
+        });
+    </script>
+</body>
+</html>
